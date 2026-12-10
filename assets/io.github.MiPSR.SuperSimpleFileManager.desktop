@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Super Simple File Manager
+GenericName=File Manager
+Comment=Browse and manage your files
+Exec=ssfm %U
+Icon=io.github.MiPSR.SuperSimpleFileManager
+Terminal=false
+Categories=System;FileManager;Utility;
+Keywords=files;folders;browse;manager;
+StartupNotify=true

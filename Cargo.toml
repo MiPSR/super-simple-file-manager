@@ -1,0 +1,36 @@
+[package]
+name = "super-simple-file-manager"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A super simple file manager"
+license-file = "LICENSE"
+
+[[bin]]
+name = "ssfm"
+path = "src/main.rs"
+
+[dependencies]
+# No `embedded-fonts`: the app uses the system's own faces through fontconfig.
+rune = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210", default-features = false, features = [
+    "accessibility",
+    "dbus",
+    "metal-backend",
+    "svg",
+    "tooling",
+    "wayland-csd-title",
+] }
+rune-kit = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
+rustix = { version = "1", features = ["fs"] }
+
+# Rune's dev revision patches published crates (see Rune's README, "Depending on Rune").
+[patch.crates-io]
+wgpu-hal = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
+naga = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
+winit = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
+sctk-adwaita = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
+parley_engine = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
+accesskit_windows = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
+accesskit_atspi_common = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
+accesskit_unix = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
+accesskit_macos = { git = "https://github.com/anomalyco/rune", rev = "34f4a980b090f56fb9e5b575512651c783990210" }
